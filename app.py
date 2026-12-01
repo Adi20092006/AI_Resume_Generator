@@ -1,5 +1,5 @@
 
-from flask import Flask, request, jsonify, send_file
+from flask import Flask, request, jsonify, send_file, render_template
 import requests
 import json
 import io
@@ -130,7 +130,7 @@ def create_pdf(user_data, ai_content):
 
 @app.route("/")
 def home():
-    return app.send_static_file("index.html")
+    return render_template("index.htm")
 
 @app.route("/api/generate-resume", methods=["POST"])
 def generate_resume():
