@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Resume Generator</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+
+    <!-- Flask serves this page from /static, so use absolute /static paths -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="wrap">
+            <span class="brand">Resume Generator</span>
+        </div>
+    </header>
+
+    <main class="wrap layout">
+
+        <section class="sheet" aria-labelledby="page-title">
+            <h1 id="page-title">Build your resume</h1>
+            <p class="lead">
+                Fill in what you have. We turn it into a clean, ready-to-send PDF
+                using only the details you provide.
+            </p>
+
+            <form id="resume-form" novalidate>
+
+                <fieldset>
+                    <legend>Contact</legend>
+
+                    <div class="field">
+                        <label for="name">Full name <span class="required">(required)</span></label>
+                        <input type="text" id="name" autocomplete="name" placeholder="Priya Sharma" required>
+                    </div>
+
+                    <div class="row">
+                        <div class="field">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" autocomplete="email" placeholder="priya@example.com">
+                        </div>
+                        <div class="field">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" autocomplete="tel" placeholder="+91 98765 43210">
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>About you</legend>
+
+                    <div class="field">
+                        <label for="summary">Short summary</label>
+                        <textarea id="summary" rows="3" placeholder="Final-year computer science student who enjoys building web apps and solving practical problems."></textarea>
+                    </div>
+
+                    <div class="field">
+                        <label for="skills">Skills</label>
+                        <textarea id="skills" rows="2" placeholder="Python, Flask, SQL, HTML, CSS, Git"></textarea>
+                        <p class="hint">Separate skills with commas.</p>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Background</legend>
+
+                    <div class="field">
+                        <label for="education">Education</label>
+                        <textarea id="education" rows="3" placeholder="B.Sc. Computer Science, Mumbai University, 2021–2024"></textarea>
+                    </div>
+
+                    <div class="field">
+                        <label for="experience">Experience</label>
+                        <textarea id="experience" rows="4" placeholder="Web development intern, Acme Solutions, June–August 2023. Built reporting pages and fixed UI bugs."></textarea>
+                    </div>
+
+                    <div class="field">
+                        <label for="projects">Projects</label>
+                        <textarea id="projects" rows="4" placeholder="Expense Tracker: a Flask app that logs spending and shows monthly charts."></textarea>
+                    </div>
+                </fieldset>
+
+                <div class="actions">
+                    <button type="button" id="generate-btn" class="btn" onclick="handleGenerate()">
+                        <span class="spinner" aria-hidden="true"></span>
+                        <span class="btn-label">Generate PDF</span>
+                    </button>
+                    <p class="status" id="status" role="status" aria-live="polite"></p>
+                </div>
+
+            </form>
+        </section>
+
+        <aside class="notes" aria-label="Tips">
+            <h2>Before you generate</h2>
+            <ul>
+                <li><strong>Be specific.</strong> Dates, tools and results give the writer more to work with.</li>
+                <li><strong>Nothing gets invented.</strong> Sections you leave empty stay empty.</li>
+                <li><strong>Give it a minute.</strong> The resume is written by a local AI model, so it can take a while.</li>
+                <li><strong>Your PDF downloads automatically</strong> as My_Resume.pdf.</li>
+            </ul>
+        </aside>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">Your details stay on this machine and are only used to create your resume.</div>
+    </footer>
+
+    <script src="/static/script.js"></script>
+    <script>
+        // Adds a loading state and a name check around generateResume() from script.js
+        async function handleGenerate() {
+            const btn = document.getElementById("generate-btn");
+            const label = btn.querySelector(".btn-label");
+            const status = document.getElementById("status");
+            const nameField = document.getElementById("name");
+
+            status.classList.remove("error");
+
+            if (!nameField.value.trim()) {
+                nameField.classList.add("invalid");
+                nameField.focus();
+                status.textContent = "Enter your full name to continue.";
+                status.classList.add("error");
+                return;
+            }
+            nameField.classList.remove("invalid");
+
+            btn.disabled = true;
+            btn.classList.add("loading");
+            label.textContent = "Writing your resume…";
+            status.textContent = "This can take up to a minute. Keep this tab open.";
+
+            try {
+                await generateResume();
+                status.textContent = "";
+            } finally {
+                btn.disabled = false;
+                btn.classList.remove("loading");
+                label.textContent = "Generate PDF";
+            }
+        }
+
+        document.getElementById("name").addEventListener("input", function () {
+            this.classList.remove("invalid");
+        });
+    </script>
+</body>
+</html>
