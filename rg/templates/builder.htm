@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resume builder | ResumeIQ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/builder.css') }}">
+</head>
+<body class="app" data-view="edit">
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="logo" href="{{ url_for('landing') }}"><span class="logo-mark" aria-hidden="true"></span><span class="logo-text">ResumeIQ</span></a>
+    <button type="button" class="status-pill" id="aiStatus" title="Click to re-check the AI service"><i></i><span>Checking AI&hellip;</span></button>
+    <div class="top-actions">
+      <button type="button" class="btn btn-ghost btn-sm" id="clearBtn">Clear all</button>
+      <button type="button" class="btn btn-primary btn-sm" id="downloadBtn"><span class="spin" aria-hidden="true"></span><span class="lbl">Download PDF</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="container shell">
+
+  <!-- ============ EDITOR ============ -->
+  <section class="editor" id="editor" aria-label="Resume editor">
+
+    <div class="card intro">
+      <div>
+        <h1>Build your resume</h1>
+        <p class="hint">Fill in what you have. Empty sections are left out. AI only uses facts you enter, and you can edit everything it writes.</p>
+      </div>
+      <ul class="checklist" id="checklist" aria-label="Progress">
+        <li data-check="contact"><a href="#sec-contact">Contact</a></li>
+        <li data-check="summary"><a href="#sec-summary">Summary</a></li>
+        <li data-check="education"><a href="#sec-education">Education</a></li>
+        <li data-check="skills"><a href="#sec-skills">Skills</a></li>
+        <li data-check="projects"><a href="#sec-projects">Projects</a></li>
+        <li data-check="experience" class="optional"><a href="#sec-experience">Experience</a></li>
+        <li data-check="certifications" class="optional"><a href="#sec-certifications">Certifications</a></li>
+      </ul>
+      <div class="intro-actions">
+        <button type="button" class="btn btn-navy" data-ai="all"><span class="spin" aria-hidden="true"></span><span class="lbl">Write &amp; optimize my resume with AI</span></button>
+        <button type="button" class="btn btn-ghost" id="undoBtn" hidden>Undo last AI change</button>
+      </div>
+      <p class="hint" id="aiTime">Local AI takes 20&ndash;90 seconds. Keep this tab open.</p>
+    </div>
+
+    <!-- Contact -->
+    <section class="card block" id="sec-contact" aria-labelledby="h-contact">
+      <header class="block-head"><h2 id="h-contact">Personal information</h2>
+        <p>Appears at the top of your resume.</p></header>
+      <div class="grid">
+        <div class="field"><label for="name">Full name <span class="req">required</span></label>
+          <input type="text" id="name" placeholder="Rahul Sharma" autocomplete="name">
+          <small class="error" data-error-for="name"></small></div>
+        <div class="field"><label for="email">Email <span class="req">required</span></label>
+          <input type="email" id="email" placeholder="rahul@example.com" autocomplete="email" inputmode="email">
+          <small class="error" data-error-for="email"></small></div>
+        <div class="field"><label for="phone">Phone <span class="req">required</span></label>
+          <input type="tel" id="phone" placeholder="+91 98765 43210" autocomplete="tel">
+          <small class="error" data-error-for="phone"></small></div>
+        <div class="field"><label for="location">City <span class="opt">optional</span></label>
+          <input type="text" id="location" placeholder="Kalyan, Maharashtra" autocomplete="address-level2"></div>
+        <div class="field"><label for="linkedin">LinkedIn <span class="opt">optional</span></label>
+          <input type="text" id="linkedin" placeholder="linkedin.com/in/rahulsharma"></div>
+        <div class="field"><label for="github">GitHub <span class="opt">optional</span></label>
+          <input type="text" id="github" placeholder="github.com/rahulsharma"></div>
+      </div>
+    </section>
+
+    <!-- Target job -->
+    <section class="card block" id="sec-job" aria-labelledby="h-job">
+      <header class="block-head"><h2 id="h-job">Target job</h2>
+        <p>Paste a job description to tailor your resume and unlock keyword matching.</p></header>
+      <div class="stack">
+        <div class="field"><label for="career_interest">Role or field you are aiming for <span class="opt">optional</span></label>
+          <input type="text" id="career_interest" placeholder="Python backend internship, web development, machine learning"></div>
+        <div class="field"><label for="job_description">Job description <span class="opt">optional</span></label>
+          <textarea id="job_description" rows="6" placeholder="Paste the full job posting here&hellip;"></textarea>
+          <small class="hint">Treated as text only. Nothing in it is added to your resume unless your own details support it.</small></div>
+        <div class="row-actions">
+          <button type="button" class="btn btn-teal btn-sm" id="analyzeBtn"><span class="spin" aria-hidden="true"></span><span class="lbl">Analyze job description</span></button>
+          <label class="btn btn-ghost btn-sm file-btn">Upload .txt<input type="file" id="jdFile" accept=".txt,.md,text/plain" hidden></label>
+        </div>
+        <div id="jdResult" class="jd-result" hidden></div>
+      </div>
+    </section>
+
+    <!-- Summary -->
+    <section class="card block" id="sec-summary" aria-labelledby="h-summary">
+      <header class="block-head split"><div><h2 id="h-summary">Professional summary</h2>
+        <p>Two to four sentences. Leave it empty and AI will draft one from your details.</p></div>
+        <button type="button" class="btn btn-ghost btn-sm" data-ai="summary"><span class="spin" aria-hidden="true"></span><span class="lbl">Improve with AI</span></button></header>
+      <div class="field"><label for="summary" class="sr-only">Professional summary</label>
+        <textarea id="summary" rows="4" placeholder="Computer engineering graduate with hands-on experience in Python and Flask..."></textarea></div>
+    </section>
+
+    <!-- Experience -->
+    <section class="card block" id="sec-experience" aria-labelledby="h-experience">
+      <header class="block-head split"><div><h2 id="h-experience">Work experience</h2>
+        <p>Internships and jobs only. Freshers can skip this section.</p></div>
+        <button type="button" class="btn btn-ghost btn-sm" data-ai="experience"><span class="spin" aria-hidden="true"></span><span class="lbl">Optimize with AI</span></button></header>
+      <div class="entries" id="list-experience" data-type="experience"></div>
+      <button type="button" class="add-btn" data-add="experience">Add experience</button>
+    </section>
+
+    <!-- Education -->
+    <section class="card block" id="sec-education" aria-labelledby="h-education">
+      <header class="block-head"><h2 id="h-education">Education</h2>
+        <p>Enter marks and years exactly as on your marksheet. They are never changed.</p></header>
+      <div class="entries" id="list-education" data-type="education"></div>
+      <button type="button" class="add-btn" data-add="education">Add education</button>
+    </section>
+
+    <!-- Skills -->
+    <section class="card block" id="sec-skills" aria-labelledby="h-skills">
+      <header class="block-head split"><div><h2 id="h-skills">Technical skills</h2>
+        <p>Every tool you can actually use. Group them like &ldquo;Languages: Python, Java&rdquo; or just separate with commas.</p></div>
+        <button type="button" class="btn btn-ghost btn-sm" data-ai="skills"><span class="spin" aria-hidden="true"></span><span class="lbl">Optimize with AI</span></button></header>
+      <div class="field"><label for="skills" class="sr-only">Technical skills</label>
+        <textarea id="skills" rows="4" placeholder="Python, Java, Flask, HTML, CSS, JavaScript, MySQL, Git, Teamwork"></textarea></div>
+      <div id="skillSuggest" class="suggest" hidden></div>
+    </section>
+
+    <!-- Projects -->
+    <section class="card block" id="sec-projects" aria-labelledby="h-projects">
+      <header class="block-head split"><div><h2 id="h-projects">Projects</h2>
+        <p>What you built and which technologies you used. Plain sentences are fine.</p></div>
+        <button type="button" class="btn btn-ghost btn-sm" data-ai="projects"><span class="spin" aria-hidden="true"></span><span class="lbl">Improve with AI</span></button></header>
+      <div class="entries" id="list-projects" data-type="projects"></div>
+      <button type="button" class="add-btn" data-add="projects">Add project</button>
+    </section>
+
+    <!-- Certifications -->
+    <section class="card block" id="sec-certifications" aria-labelledby="h-certifications">
+      <header class="block-head"><h2 id="h-certifications">Certifications</h2>
+        <p>Only certificates you received, not courses in progress.</p></header>
+      <div class="entries" id="list-certifications" data-type="certifications"></div>
+      <button type="button" class="add-btn" data-add="certifications">Add certification</button>
+    </section>
+
+    <!-- Achievements + Languages -->
+    <section class="card block" id="sec-achievements" aria-labelledby="h-achievements">
+      <header class="block-head split"><div><h2 id="h-achievements">Achievements</h2>
+        <p>One per line. If a number is involved, use the real one.</p></div>
+        <button type="button" class="btn btn-ghost btn-sm" data-ai="achievements"><span class="spin" aria-hidden="true"></span><span class="lbl">Improve with AI</span></button></header>
+      <div class="field"><label for="achievements" class="sr-only">Achievements</label>
+        <textarea id="achievements" rows="3" placeholder="Won first place in the college hackathon, 2024"></textarea></div>
+    </section>
+
+    <section class="card block" id="sec-languages" aria-labelledby="h-languages">
+      <header class="block-head"><h2 id="h-languages">Languages</h2>
+        <p>Spoken languages, separated by commas.</p></header>
+      <div class="field"><label for="languages" class="sr-only">Languages</label>
+        <input type="text" id="languages" placeholder="English, Hindi, Marathi"></div>
+    </section>
+  </section>
+
+  <!-- ============ PREVIEW + ATS ============ -->
+  <aside class="side" aria-label="Preview and ATS analysis">
+    <div class="side-inner card">
+      <div class="side-tabs" role="tablist">
+        <button type="button" role="tab" id="tab-preview" data-view-btn="preview" aria-selected="true">Live preview</button>
+        <button type="button" role="tab" id="tab-ats" data-view-btn="ats" aria-selected="false">ATS analysis <span class="badge" id="atsBadge" hidden></span></button>
+      </div>
+
+      <div class="panel" id="panel-preview">
+        <div class="tpl-row" id="tplChips" role="radiogroup" aria-label="Resume template"></div>
+        <p class="hint" id="tplBlurb"></p>
+        <div class="sheet-wrap" id="sheetWrap"><div class="sheet" id="sheet" aria-label="Resume preview"></div></div>
+        <p class="hint center-t">Approximate preview. The grey line marks where a page ends.</p>
+        <button type="button" class="btn btn-ghost btn-sm full" id="exactBtn">Open exact PDF preview</button>
+      </div>
+
+      <div class="panel" id="panel-ats" hidden>
+        <div id="atsBody"></div>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<nav class="mobile-nav" aria-label="Sections">
+  <button type="button" data-view-btn="edit" aria-current="true">Edit</button>
+  <button type="button" data-view-btn="preview">Preview</button>
+  <button type="button" data-view-btn="ats">ATS <span class="badge" id="atsBadge2" hidden></span></button>
+</nav>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+<!-- Entry templates -->
+<template id="tpl-education">
+  <div class="field"><label>Degree or course</label><input type="text" data-field="degree" placeholder="B.E. Computer Engineering"></div>
+  <div class="field"><label>College or school</label><input type="text" data-field="institution" placeholder="Mumbai University"></div>
+  <div class="field"><label>Years</label><input type="text" data-field="duration" placeholder="2022 - 2026"></div>
+  <div class="field"><label>Marks or CGPA</label><input type="text" data-field="score" placeholder="CGPA 8.5/10 or 85%"></div>
+</template>
+<template id="tpl-experience">
+  <div class="field"><label>Role</label><input type="text" data-field="role" placeholder="Python Intern"></div>
+  <div class="field"><label>Company</label><input type="text" data-field="organization" placeholder="Company name"></div>
+  <div class="field wide"><label>Duration</label><input type="text" data-field="duration" placeholder="Jun 2025 - Aug 2025"></div>
+  <div class="field wide"><label>What you did <span class="opt">one point per line</span></label>
+    <textarea rows="4" data-field="description" placeholder="Wrote scripts to clean sales data&#10;Built a reporting dashboard"></textarea></div>
+</template>
+<template id="tpl-projects">
+  <div class="field"><label>Project name</label><input type="text" data-field="name" placeholder="Library Management System"></div>
+  <div class="field"><label>Technologies used</label><input type="text" data-field="technologies" placeholder="Java, MySQL"></div>
+  <div class="field wide"><label>What it does and what you built <span class="opt">one point per line</span></label>
+    <textarea rows="4" data-field="description" placeholder="Desktop app to manage book records&#10;Issue and return books, search by title or author"></textarea></div>
+</template>
+<template id="tpl-certifications">
+  <div class="field"><label>Certificate name</label><input type="text" data-field="name" placeholder="Python for Everybody"></div>
+  <div class="field"><label>Issued by</label><input type="text" data-field="issuer" placeholder="Coursera"></div>
+  <div class="field"><label>Year</label><input type="text" data-field="year" placeholder="2024"></div>
+</template>
+
+<script src="{{ url_for('static', filename='js/api.js') }}"></script>
+<script src="{{ url_for('static', filename='js/editor.js') }}"></script>
+<script src="{{ url_for('static', filename='js/preview.js') }}"></script>
+<script src="{{ url_for('static', filename='js/ats.js') }}"></script>
+<script src="{{ url_for('static', filename='js/builder.js') }}"></script>
+</body>
+</html>

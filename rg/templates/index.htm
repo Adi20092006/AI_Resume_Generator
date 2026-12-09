@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ResumeIQ: ATS-friendly resumes with AI writing help</title>
+  <meta name="description" content="Create professional, job-targeted resumes with AI-powered writing assistance and intelligent ATS compatibility analysis.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') }}">
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true"></span>ResumeIQ</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span></button>
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#ats">ATS analysis</a>
+      <a href="#templates">Templates</a>
+      <a class="btn btn-primary btn-sm" href="{{ url_for('builder') }}">Build My Resume</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="pill">AI writing &middot; ATS checks &middot; Searchable PDF</span>
+        <h1>Build an ATS-Friendly Resume That Gets You Noticed.</h1>
+        <p class="lead">Create professional, job-targeted resumes with AI-powered writing assistance and intelligent ATS compatibility analysis.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="{{ url_for('builder') }}">Build My Resume</a>
+          <a class="btn btn-ghost btn-lg" href="#how">See how it works</a>
+        </div>
+        <ul class="trust">
+          <li>Runs on your own computer</li>
+          <li>Only uses facts you enter</li>
+          <li>Free to use</li>
+        </ul>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="paper">
+          <div class="p-name">Aarav Mehta</div>
+          <div class="p-contact">aarav@example.com &nbsp;|&nbsp; +91 98765 43210 &nbsp;|&nbsp; Pune</div>
+          <div class="p-rule"></div>
+          <div class="p-h">Professional Summary</div>
+          <div class="bar w100"></div><div class="bar w90"></div><div class="bar w60"></div>
+          <div class="p-h">Technical Skills</div>
+          <div class="chips"><i>Python</i><i>Flask</i><i>MySQL</i><i>REST API</i><i>Git</i></div>
+          <div class="p-h">Projects</div>
+          <div class="bar w40 strong"></div>
+          <div class="bar w100"></div><div class="bar w80"></div>
+          <div class="p-h">Education</div>
+          <div class="bar w60 strong"></div><div class="bar w50"></div>
+        </div>
+        <div class="float score">
+          <div class="ring" style="--p:86"><span>86</span></div>
+          <div><strong>ATS readiness</strong><small>Estimated, out of 100</small></div>
+        </div>
+        <div class="float kw">
+          <strong>Keyword match</strong>
+          <div class="meter"><b style="width:78%"></b></div>
+          <small>Missing: Docker, CI/CD</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head">
+        <h2>Everything you need for a resume that parses cleanly</h2>
+        <p>Built around how applicant tracking systems read documents, not how templates look in a gallery.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="card feature"><span class="ico ico-1" aria-hidden="true"></span><h3>AI writing assistant</h3><p>Turn rough notes into clear, achievement-focused bullets with strong action verbs. Improve one section at a time.</p></article>
+        <article class="card feature"><span class="ico ico-2" aria-hidden="true"></span><h3>Job description matching</h3><p>Paste a job posting. We pull out the skills and keywords it asks for and compare them with your profile.</p></article>
+        <article class="card feature"><span class="ico ico-3" aria-hidden="true"></span><h3>Estimated ATS score</h3><p>See keyword match, structure, formatting and readability scores with clear fixes for what is missing.</p></article>
+        <article class="card feature"><span class="ico ico-4" aria-hidden="true"></span><h3>Your facts only</h3><p>AI output is checked against what you entered. Skills, employers and numbers you never gave are removed.</p></article>
+        <article class="card feature"><span class="ico ico-5" aria-hidden="true"></span><h3>Five ATS-safe templates</h3><p>Single column, standard headings, no icons or tables. Switch templates and see the change instantly.</p></article>
+        <article class="card feature"><span class="ico ico-6" aria-hidden="true"></span><h3>Searchable PDF</h3><p>Real, selectable text in a logical reading order, with consistent margins and no split headings.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section alt" id="how">
+    <div class="container">
+      <div class="section-head">
+        <h2>From notes to a polished PDF in three steps</h2>
+      </div>
+      <ol class="steps">
+        <li class="card step"><span class="num">1</span><h3>Add your details</h3><p>Fill in your contact info, education, skills, projects and experience in plain words. Paste the job you are targeting.</p></li>
+        <li class="card step"><span class="num">2</span><h3>Improve with AI</h3><p>Rewrite your summary and bullets, tailor keywords to the job, and edit anything the AI wrote before it goes anywhere.</p></li>
+        <li class="card step"><span class="num">3</span><h3>Check and download</h3><p>Review the ATS estimate, pick a template, and download a searchable PDF.</p></li>
+      </ol>
+      <div class="center"><a class="btn btn-primary btn-lg" href="{{ url_for('builder') }}">Build My Resume</a></div>
+    </div>
+  </section>
+
+  <!-- ATS showcase -->
+  <section class="section" id="ats">
+    <div class="container ats-grid">
+      <div>
+        <h2>Know where your resume stands before you apply</h2>
+        <p class="lead sm">The ATS panel scores your resume out of 100 and tells you exactly what to fix.</p>
+        <ul class="ticks">
+          <li>Overall readiness score and keyword match percentage</li>
+          <li>Relevant keywords from the job that your resume is missing</li>
+          <li>Formatting issues found by reading text back out of the PDF</li>
+          <li>Missing sections and specific improvement suggestions</li>
+        </ul>
+        <p class="fine">The score is an estimate of compatibility. Companies use different ATS platforms and screening criteria, so no score guarantees you will be selected.</p>
+      </div>
+      <div class="card ats-demo" aria-hidden="true">
+        <div class="ats-top">
+          <div class="ring big" style="--p:82"><span>82</span></div>
+          <div><strong>Strong</strong><small>Estimated ATS readiness</small></div>
+        </div>
+        <div class="row"><span>Keyword &amp; job match</span><div class="meter"><b style="width:78%"></b></div><em>78</em></div>
+        <div class="row"><span>Section completeness</span><div class="meter"><b style="width:100%"></b></div><em>100</em></div>
+        <div class="row"><span>Formatting</span><div class="meter"><b style="width:95%"></b></div><em>95</em></div>
+        <div class="row"><span>Readability</span><div class="meter"><b style="width:74%"></b></div><em>74</em></div>
+        <div class="miss"><small>Missing keywords</small><div class="chips"><i class="warn">Docker</i><i class="warn">CI/CD</i><i class="warn">Agile</i></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Templates -->
+  <section class="section alt" id="templates">
+    <div class="container">
+      <div class="section-head">
+        <h2>Five templates, all built for ATS</h2>
+        <p>Same clean structure, different personality. Preview each one live in the builder.</p>
+      </div>
+      <div class="tpl-grid">
+        <div class="tpl"><div class="mini c"><i class="n"></i><i></i><i class="r"></i><i></i><i></i><i class="r"></i><i></i></div><strong>Classic Professional</strong></div>
+        <div class="tpl"><div class="mini l"><i class="n"></i><i></i><i class="h"></i><i></i><i></i><i class="h"></i><i></i></div><strong>Modern Minimalist</strong></div>
+        <div class="tpl"><div class="mini c navy"><i class="n"></i><i></i><i class="r"></i><i></i><i></i><i class="r"></i><i></i></div><strong>Corporate Professional</strong></div>
+        <div class="tpl"><div class="mini l teal"><i class="n"></i><i></i><i class="h"></i><i></i><i></i><i class="h"></i><i></i></div><strong>Technical / Developer</strong></div>
+        <div class="tpl"><div class="mini c blue"><i class="n"></i><i></i><i class="r"></i><i></i><i></i><i class="r"></i><i></i></div><strong>Fresh Graduate</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container">
+      <h2>Ready to build your resume?</h2>
+      <p>It takes a few minutes. Your data stays on your computer.</p>
+      <a class="btn btn-lg cta-btn" href="{{ url_for('builder') }}">Build My Resume</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true"></span>ResumeIQ</a>
+        <p class="footer-note">AI-assisted, ATS-friendly resumes. Built with Flask and a local Ollama model.</p>
+      </div>
+      <div><h4>Product</h4><ul><li><a href="#features">Features</a></li><li><a href="#ats">ATS analysis</a></li><li><a href="#templates">Templates</a></li></ul></div>
+      <div><h4>Get started</h4><ul><li><a href="{{ url_for('builder') }}">Resume builder</a></li><li><a href="#how">How it works</a></li></ul></div>
+      <div><h4>Good to know</h4><ul><li>Runs locally with Ollama</li><li>No account needed</li><li>No score guarantees selection</li></ul></div>
+    </div>
+    <div class="footer-bottom">ATS scores are estimates. Always review AI-written content before sending your resume.</div>
+  </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/nav.js') }}"></script>
+</body>
+</html>
